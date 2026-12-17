@@ -846,6 +846,8 @@
 
 .pkg-scan:hover { text-decoration: underline; }
 
+.pkg-scan.pkg-report { color: #0969da; border-color: #b6d7f5; background: #f1f8ff; }
+
 // Scan report dialog modal (opened from a package card's scan button).
 .scan-modal {
   border: none;
@@ -912,6 +914,9 @@
 .scan-modal-body blockquote { margin: 0.4rem 0 1rem; padding-left: 0.9rem; border-left: 3px solid #d0d7de; color: #6a737d; }
 .scan-modal-body p { margin: 0.5rem 0; }
 .scan-modal-body hr { border: 0; border-top: 1px solid #d0d7de; margin: 1.3rem 0; }
+.scan-modal-body details { margin: 0.3rem 0 1rem; border: 1px solid #d0d7de; border-radius: 6px; padding: 0.35rem 0.7rem; }
+.scan-modal-body details > summary { cursor: pointer; color: #57606a; font-weight: 600; }
+.scan-modal-body details[open] > summary { margin-bottom: 0.4rem; }
 
 .pkg-pending {
   font-size: 0.9em;

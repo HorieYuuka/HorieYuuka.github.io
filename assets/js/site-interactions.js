@@ -951,6 +951,7 @@
     const lines = md.replace(/\r\n?/g, "\n").split("\n");
     let html = "";
     let i = 0;
+    let openDetails = 0;
     while (i < lines.length) {
       const line = lines[i];
       if (/^\s*$/.test(line)) { i++; continue; }
@@ -968,6 +969,9 @@
         continue;
       }
       if (/^-{3,}\s*$/.test(line)) { html += "<hr>"; i++; continue; }
+      const det = line.match(/^\s*<details>\s*<summary>(.*)<\/summary>\s*$/);
+      if (det) { html += "<details><summary>" + scanInline(det[1]) + "</summary>"; openDetails++; i++; continue; }
+      if (/^\s*<\/details>\s*$/.test(line)) { if (openDetails > 0) { html += "</details>"; openDetails--; } i++; continue; }
       if (/^\s*>/.test(line)) {
         const qb = [];
         while (i < lines.length && /^\s*>/.test(lines[i])) { qb.push(lines[i].replace(/^\s*>\s?/, "")); i++; }
@@ -987,9 +991,10 @@
       const pb = [];
       while (i < lines.length && !/^\s*$/.test(lines[i]) && !/^(#{1,6})\s/.test(lines[i]) &&
         !/^\s*\|/.test(lines[i]) && !/^\s*>/.test(lines[i]) && !/^(\s*)-\s+/.test(lines[i]) &&
-        !/^-{3,}\s*$/.test(lines[i])) { pb.push(lines[i]); i++; }
+        !/^-{3,}\s*$/.test(lines[i]) && !/^\s*<\/?details>/.test(lines[i])) { pb.push(lines[i]); i++; }
       if (pb.length) html += "<p>" + scanInline(pb.join(" ")) + "</p>";
     }
+    while (openDetails > 0) { html += "</details>"; openDetails--; }
     return html;
   }
 
